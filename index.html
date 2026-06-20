@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Mager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="light">
+    <h1>Task Manager</h1>
+    <p class="subtitle">
+      A small DOM practice project — add, edit, complete, and explore
+    </p>
+
+    <div style="text-align: center; margin-bottom: 25px">
+      <button class="secondary" id="theme-btn">Toggle Dark / Light Mode</button>
+    </div>
+
+    <div class="card">
+      <h2>1. Task List</h2>
+
+      <form id="task-form">
+        <input type="text" id="title-input" placeholder="Task title" required />
+        <select id="category-input">
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="urgent">Urgent</option>
+        </select>
+        <button type="submit">Add Task</button>
+      </form>
+
+      <div class="toolbar">
+        <input type="search" id="search-input" placeholder="Search tasks..." />
+        <select id="filter-input">
+          <option value="all">All categories</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="urgent">Urgent</option>
+        </select>
+        <button class="secondary" id="clear-btn">Clear All</button>
+      </div>
+
+      <div class="stats">
+        Pending: <strong id="pending-count">0</strong> &nbsp;|&nbsp; Completed:
+        <strong id="completed-count">0</strong> &nbsp;|&nbsp; Total:
+        <strong id="total-count">0</strong>
+      </div>
+
+      <div id="task-list"></div>
+    </div>
+
+    //ATTRIBUTES VS PROPERTIES
+    <div class="card">
+      <h2>2. Attribute vs Property</h2>
+      <div class="demo-row">
+        <div class="demo-box">
+          <label><strong>input.value</strong></label>
+          <input type="text" id="prop-input" value="hello" />
+          <div class="demo-output" id="prop-output">hello</div>
+        </div>
+        <div class="demo-box">
+          <label><strong>getAttribute("value")</strong></label>
+          <input type="text" id="attr-input" value="hello" readonly />
+          <div class="demo-output" id="attr-output">hello</div>
+        </div>
+      </div>
+      <button class="secondary" id="sync-btn" style="margin-top: 10px">
+        setAttribute("value", current text)
+      </button>
+      <p class="note">
+        Type into the left box. The property updates instantly, but the
+        attribute on the right stays frozen until you click the sync button —
+        that's the difference between live state and the original HTML markup.
+      </p>
+    </div>
+
+
+    <div class="card">
+      <h2>3. Event Bubbling vs Capturing</h2>
+      <div id="grandparent">
+        <span class="label">Grandparent</span>
+        <div id="parent">
+          <span class="label">Parent</span>
+          <button id="child-btn">Click Me (Child)</button>
+        </div>
+      </div>
+      <div style="margin-top: 10px">
+        <button class="secondary" id="mode-btn">Mode: Bubbling</button>
+        <button class="secondary" id="clear-log-btn">Clear Log</button>
+      </div>
+      <div id="log">Click the button above to see the event order...</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Browser Rendering Pipeline</h2>
+      <div class="pipeline-step">HTML → Parsing → Tokenization → DOM Tree</div>
+      <div class="pipeline-arrow">+</div>
+      <div class="pipeline-step">CSS → Parsing → CSSOM Tree</div>
+      <div class="pipeline-arrow">↓</div>
+      <div class="pipeline-step">DOM Tree + CSSOM Tree → Render Tree</div>
+      <div class="pipeline-arrow">↓</div>
+      <div class="pipeline-step">
+        Layout → Paint → Composite (pixels on screen)
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
